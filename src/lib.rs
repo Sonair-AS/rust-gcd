@@ -45,7 +45,7 @@ macro_rules! gcd_impl {
             loop {
                 v >>= v.trailing_zeros();
 
-                #[allow(clippy::manual_swap)]
+                #[allow(clippy::manual_swap)]  // mem::swap is not available in const fn context
                 if u > v {
                     // mem::swap(&mut u, &mut v);
                     let temp = u;
@@ -71,7 +71,7 @@ macro_rules! gcd_impl {
                 (b, a)
             };
 
-            #[allow(clippy::manual_swap)]
+            #[allow(clippy::manual_swap)]  // mem::swap is not available in const fn context
             while b != 0 {
                 // mem::swap(&mut a, &mut b);
                 let temp = a;
